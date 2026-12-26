@@ -1,16 +1,13 @@
-## Hi there 👋
+# Hoang Tien
 
-<!--
-**hoaaaah/hoaaaah** is a ✨ _special_ ✨ repository because its `README.md` (this file) appears on your GitHub profile.
+I build responsive websites and turn ideas into pages that are easy to use on desktop and mobile.
 
-Here are some ideas to get you started:
+## What I work with
 
-- 🔭 I’m currently working on ...
-- 🌱 I’m currently learning ...
-- 👯 I’m looking to collaborate on ...
-- 🤔 I’m looking for help with ...
-- 💬 Ask me about ...
-- 📫 How to reach me: ...
-- 😄 Pronouns: ...
-- ⚡ Fun fact: ...
--->
+- **Frontend:** HTML, CSS and JavaScript
+- **Version control:** Git and GitHub
+- **Deployment:** Vercel
+
+## Current focus
+
+Building mobile-friendly interfaces, keeping project files organized, and testing pages before deployment.
