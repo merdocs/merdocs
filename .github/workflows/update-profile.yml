@@ -18,13 +18,6 @@ jobs:
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
-      - name: Import verified Genesis renders and data engine
-        if: hashFiles('genesis5.zip') != ''
-        run: |
-          echo "5e3bc9daa9385caaa41752b9e26eaf1b109ee840a99e6ce752e349644f07bfc8  genesis5.zip" | sha256sum -c -
-          unzip -oq genesis5.zip
-          git rm -- genesis5.zip scripts/cinematic.py scripts/gesture.py scripts/wind.py assets/artwork/back.png assets/artwork/dusk.jpg assets/artwork/cast.webp assets/artwork/face.jpg
-          git add scripts/*.py tests/*.py ENGINE.md STUDIO.md MAINTENANCE.md
       - run: python3 -m compileall -q scripts tests
       - run: python3 scripts/generate_profile.py
         env:
