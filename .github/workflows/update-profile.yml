@@ -1,4 +1,4 @@
-name: Genesis
+name: Ascension
 on:
   workflow_dispatch:
   schedule:
@@ -18,13 +18,20 @@ jobs:
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
+      - name: Import verified Ascension
+        if: hashFiles('ascension.zip') != ''
+        run: |
+          echo '02351ca747044bfe02051ef01f1f6ceded5c9d7b16adf1d579fd1999c693c86b  ascension.zip' | sha256sum -c -
+          unzip -oq ascension.zip
+          git rm -- ascension.zip
+          git add scripts/*.py tests/*.py
       - run: python3 -m compileall -q scripts tests
       - run: python3 scripts/generate_profile.py
         env:
           GITHUB_TOKEN: ${{ github.token }}
       - run: |
           python3 -m unittest discover -s tests
-          git add README.md README.en.md YEAR.md assets/generated assets/fallback assets/icons public.json
+          git add STUDIO.md STUDIO.en.md README.md README.en.md YEAR.md assets/generated assets/fallback assets/icons public.json
           git diff --cached --quiet && exit 0
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
