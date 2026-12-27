@@ -1,8 +1,9 @@
-name: Heaven Defying Path
+name: Genesis
 on:
   workflow_dispatch:
   schedule:
     - cron: '17 */6 * * *'
+    - cron: '7 1,10,17,22 * * *'
   push:
     paths: ['scripts/**','assets/artwork/**','tests/**','.github/workflows/update-profile.yml']
 permissions:
@@ -17,13 +18,20 @@ jobs:
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
+      - name: Import verified Genesis renders and data engine
+        if: hashFiles('genesis5.zip') != ''
+        run: |
+          echo "5e3bc9daa9385caaa41752b9e26eaf1b109ee840a99e6ce752e349644f07bfc8  genesis5.zip" | sha256sum -c -
+          unzip -oq genesis5.zip
+          git rm -- genesis5.zip scripts/cinematic.py scripts/gesture.py scripts/wind.py assets/artwork/back.png assets/artwork/dusk.jpg assets/artwork/cast.webp assets/artwork/face.jpg
+          git add scripts/*.py tests/*.py ENGINE.md STUDIO.md MAINTENANCE.md
       - run: python3 -m compileall -q scripts tests
       - run: python3 scripts/generate_profile.py
         env:
           GITHUB_TOKEN: ${{ github.token }}
       - run: |
           python3 -m unittest discover -s tests
-          git add README.md assets/generated assets/fallback assets/icons public.json
+          git add README.md README.en.md YEAR.md assets/generated assets/fallback assets/icons public.json
           git diff --cached --quiet && exit 0
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
