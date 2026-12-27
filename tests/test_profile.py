@@ -52,3 +52,22 @@ class Profile(unittest.TestCase):
     def test_seals(self):
         from art import pic
         self.assertEqual(len({pic('relic'+str(i),0,0,50,50) for i in range(6)}),6)
+    def test_markdown_and_motion(self):
+        import xml.etree.ElementTree as ET
+        md=Path('README.md').read_text()
+        self.assertGreater(len(md.splitlines()),15)
+        self.assertNotIn(chr(92)+'n',md)
+        paths=re.findall(r'(?:src|srcset)="([^"]+)"',md)
+        self.assertGreaterEqual(len(paths),20)
+        for p in paths:
+            root=ET.parse(p).getroot()
+            anims=[el for el in root.iter() if el.tag.split('}')[-1].startswith('animate')]
+            self.assertEqual(bool(anims),'/generated/' in p)
+            self.assertNotIn('script>',Path(p).read_text())
+    def test_heatmap(self):
+        import xml.etree.ElementTree as ET
+        def cells(folder):
+            r=ET.parse('assets/'+folder+'/contributions.svg')
+            return [e.attrib['fill'] for e in r.iter() if e.get('width')=='14' and e.get('fill')!='none']
+        self.assertEqual(len(cells('generated')),365)
+        self.assertEqual(cells('generated'),cells('fallback'))

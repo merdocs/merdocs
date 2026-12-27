@@ -1,66 +1,66 @@
 from pathlib import Path
 from html import escape
-import base64
-gold='#D8B56A';jade='#85E5DA';white='#E8E5DA';ink='#34261c'
-def text(x,y,s,z=26,c=white,a='middle',font='serif'):
-    family='Noto Serif CJK SC' if any('\u3400' <= char <= '\u9fff' for char in str(s)) else 'Noto Serif'
-    return f'<text x="{x}" y="{y}" font-family="{family}" font-size="{z}" text-anchor="{a}" fill="{c}">{escape(str(s))}</text>'
-def pic(n,x,y,w,h,opacity=1):
-    b=base64.b64encode(Path('assets/artwork/'+n+'.jpg').read_bytes()).decode()
-    return f'<image x="{x}" y="{y}" width="{w}" height="{h}" opacity="{opacity}" preserveAspectRatio="xMidYMid slice" href="data:image/jpeg;base64,{b}"/>'
-def box(x,y,w,h,c,o=1):
+import base64,math,re
+silver='#CAD8E8';blue='#74E3FF';white='#F0F5FA';navy='#081321';gold='#D4B978'
+def text(x,y,s,size=26,c=white,a='middle',font='Georgia, Noto Serif, serif',spacing=0):
+    return f'<text x="{x}" y="{y}" font-size="{size}" fill="{c}" font-family="{font}" text-anchor="{a}" letter-spacing="{spacing}">{escape(str(s))}</text>'
+def pic(n,x,y,w,h,o=1):
+    suffix='png' if n in ['figure','dragon','back'] else 'jpg'
+    b=base64.b64encode(Path(f'assets/artwork/{n}.{suffix}').read_bytes()).decode()
+    mode='meet' if suffix=='png' else 'slice'
+    return f'<image x="{x}" y="{y}" width="{w}" height="{h}" opacity="{o}" preserveAspectRatio="xMidYMid {mode}" href="data:image/{"png" if suffix=="png" else "jpeg"};base64,{b}"/>'
+def rect(x,y,w,h,c,o=1):
     return f'<rect x="{x}" y="{y}" width="{w}" height="{h}" fill="{c}" opacity="{o}"/>'
-def pulse(t=7):
-    return f'<animate attributeName="opacity" values=".4;1;.4" dur="{t}s" repeatCount="indefinite"/>'
-def wheel(x,y,r,c=gold,k=12):
-    ticks=''.join(f'<path transform="rotate({360*i/k})" d="M0 -100l4 9 -4 6 -4 -6Z M12 -94v5"/>' for i in range(k))
-    return f'<g transform="translate({x} {y}) scale({r/100})"><g fill="none" stroke="{c}"><circle r="100"/><circle r="94"/><circle r="80"/><path d="M0 -80L69 40H-69Z M0 80L69 -40H-69Z" opacity=".38"/>{ticks}<animateTransform attributeName="transform" type="rotate" from="0" to="360" dur="90s" repeatCount="indefinite"/></g></g>'
-def sword(x,y,r=1,c=jade):
-    return f'<g transform="translate({x} {y}) scale({r})"><g><path fill="{c}" stroke="#fff" d="M0 -83L6 -54L4 38H-4L-6 -54Z"/><path fill="#17626a" d="M0 -82V38H4L6 -54Z"/><path fill="{gold}" d="M-26 30L0 37L26 30L16 42H3V65L7 70L0 78L-7 70L-3 65V42H-16Z"/><animateTransform attributeName="transform" type="translate" values="0 -4;0 4;0 -4" dur="6s" repeatCount="indefinite"/></g></g>'
+def motion(vals,t=12,kind='translate',start=0):
+    return f'<animateTransform attributeName="transform" type="{kind}" values="{vals}" begin="-{start}s" dur="{t}s" repeatCount="indefinite"/>'
+def anim(vals,t=12,key='opacity',start=0):
+    return f'<animate attributeName="{key}" values="{vals}" dur="{t}s" begin="-{start}s" repeatCount="indefinite"/>'
+def ring(x,y,r,c=silver,t=48,count=24):
+    ticks=''.join(f'<path transform="rotate({i*360/count})" d="M0 -100v{9 if i%3 else 17}M2 -97h3"/>' for i in range(count))
+    return f'<g transform="translate({x} {y}) scale({r/100})"><g fill="none" stroke="{c}" stroke-width=".8"><circle r="100"/><circle r="95"/><circle r="80"/>{ticks}<path d="M0 -80L80 0 0 80 -80 0ZM-56 -56H56V56H-56Z" opacity=".46"/>{motion("0;"+str(360 if t>0 else -360),abs(t),"rotate")}</g></g>'
+def svg(h,b,w=1000):
+    return f"""<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}">
+    <defs><linearGradient id="metal" x2="0" y2="1"><stop stop-color="#fff"/><stop offset=".38" stop-color="#b8d6f4"/><stop offset=".55" stop-color="white"/><stop offset="1" stop-color="#8099bd"/></linearGradient>
+    <radialGradient id="fog"><stop stop-color="#d4ebff" stop-opacity=".6"/><stop offset="1" stop-color="#acd3ff" stop-opacity="0"/></radialGradient>
+    <radialGradient id="deep"><stop stop-color="#173352"/><stop offset="1" stop-color="#07101f"/></radialGradient>
+    <linearGradient id="shade"><stop stop-color="#040d1b" stop-opacity=".94"/><stop offset=".38" stop-color="#061226" stop-opacity=".7"/><stop offset=".69" stop-color="#091225" stop-opacity="0"/></linearGradient></defs>
+    {rect(0,0,w,h,'url(#deep)')}{b}</svg>"""
+def chapter(i,s):
+    return text(500,48,f'{i:02}   /   {s}',29,silver,spacing=1)
+def mist(y):
+    return ''.join(f'<ellipse cx="{i*340}" cy="{y+i%2*24}" rx="330" ry="46" fill="url(#fog)" opacity=".48">{motion("-80 0;80 -12;-80 0",12,start=i*3)}</ellipse>' for i in range(4))
+def snow(h,n=45):
+    return ''.join(f'<circle cx="{i*167%1000}" cy="{i**3%h}" r="{1+i%3*.45}" fill="white" opacity=".55">{motion("55 -"+str(h)+";-45 "+str(h),12,start=(i*3.71)%12)}{anim("0;.8;0",6,start=i%6)}</circle>' for i in range(n))
+def blade(x,y,s=1):
+    return f'<g transform="translate({x} {y}) scale({s})"><g>{motion("0 4;0 -4;0 4",4)}<path fill="url(#metal)" stroke="{blue}" d="M0 -97L7 -71L5 39H-5L-7 -71Z"/><path fill="#326393" d="M0 -94L5 -70L3 35H0Z"/><path fill="{gold}" d="M-26 31L0 37L26 31L15 44H3V70L7 77L0 85L-7 77L-3 70V44H-15Z"/><circle r="4" cy="40" fill="{blue}"/><ellipse rx="13" ry="33" fill="url(#fog)">{motion("0 38;0 -72;0 38",6)}</ellipse></g></g>'
+def flight(path,t=24):
+    return f'<path d="{path}" stroke="{blue}" opacity=".7" stroke-width="2" fill="none"/><g opacity="0">{anim("0;1;1;1;1;1;1;0",t)}<animateMotion path="{path}" rotate="auto" dur="{t}s" repeatCount="indefinite"/><path d="M-96 0L0 -3L18 0L0 3Z" fill="#ddffff"/><path d="M-32 -8L-28 0L-32 8" stroke="{gold}" fill="none" stroke-width="3"/></g>'
 def seal(x,y):
-    return box(x,y,42,46,'#B94343')+text(x+21,y+33,'M',29)
-def svg(h,b,w=900):
-    frame=''.join(f'<path transform="translate({x} {y}) scale({a} {d})" d="M0 58V0H58M0 32H15V15H32V0M6 6H22V22H6Z"/>' for x,a in [(9,1),(w-9,-1)] for y,d in [(9,1),(h-9,-1)])
-    return f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {w} {h}" width="{w}" height="{h}">
-    <defs><radialGradient id="bg"><stop stop-color="#143b40"/><stop offset="1" stop-color="#0b1522"/></radialGradient><linearGradient id="silk"><stop stop-color="#cead77"/><stop offset=".35" stop-color="#fcf2d6"/><stop offset="1" stop-color="#e6cf9e"/></linearGradient></defs>
-    {box(0,0,w,h,'url(#bg)')}{b}<g stroke="{gold}" stroke-width="1.4" fill="none"><rect x="9" y="9" width="{w-18}" height="{h-18}"/>{frame}</g></svg>'''
-def title(i,s):
-    return ('<path d="M65 49h90M745 49h90" stroke="#D8B56A" stroke-width="1.5"/>'
-            + text(450,53,str(i).zfill(2)+'   ·   '+s,31,gold))
-def flight(path):
-    return f'<path d="{path}" fill="none" stroke="{jade}" stroke-width="2"/><g><path d="M-58 0L-6 -4L14 0L-6 4Z" fill="#faf4cd"/><path d="M-47 -7V7" stroke="{gold}" stroke-width="3"/><animateMotion path="{path}" dur="24s" repeatCount="indefinite" rotate="auto"/></g>'
-def sword_glint():
-    return '<g opacity=".7"><path d="M70 236Q216 210 408 217" fill="none" stroke="#85E5DA" stroke-width="2" opacity=".7"/><path d="M-35 0L0 -3 23 0 0 3Z" fill="#e8fff8"><animateMotion path="M70 236Q216 210 408 217" dur="14s" repeatCount="indefinite"/></path></g>'
-def petals():
-    return ''.join(f'<path fill="#f5bdb5" d="M0 0Q2 -10 10 -5Q9 3 0 0"><animateMotion path="M{40+i*71} -10q80 80 10 200t40 300" begin="-{i*3}s" dur="{15+i}s" repeatCount="indefinite"/></path>' for i in range(12))
-def hero():
-    logo=text(249,160,'MERDOC',87,'#f5dfac')+flight('M44 173 Q240 174 465 128')+text(249,204,'T H E   I M M O R T A L   P A T H',19,gold)
-    Path('assets/icons/logo.svg').write_text(svg(245,logo,500))
-    for n,b in [('seal',seal(69,67)),('sword',sword(90,90,.9)),('M',wheel(90,90,71)+text(90,114,'M',70,gold))]:
-        Path('assets/icons/'+n+'.svg').write_text(svg(180,b,180))
-    return svg(338,pic('sky',0,0,900,338)+mist()+logo+sword_glint()+seal(438,71)+text(246,80,'Nghịch Thiên Kiếm Tu',24,jade)+text(249,267,'「一念成仙，一劍開天」',26)+f'<g opacity=".48">{wheel(718,67,123)}</g>'+''.join(f'<circle cx="{36+i*43}" cy="{30+i**3%245}" r="1.6" fill="white">{pulse(3+i%6)}</circle>' for i in range(20)))
-def profile():
-    b=box(0,0,900,390,'url(#silk)')+pic('map',0,0,900,390,.09)+box(35,37,308,316,ink)+pic('face',39,41,300,308)+seal(310,312)
-    b+=text(382,68,'01   /   THIÊN ĐẠO MỆNH THƯ',22,'#933932','start')+text(380,138,'MERDOC',61,ink,'start')+text(854,134,'@merdocs',24,ink,'end')
-    for i,t in enumerate(['Mặc Trần   ·   Nghịch Thiên Kiếm Tu','Vạn Kiếm Tông   /   Thiên Cơ Các','Đạo tâm   ·   Kiên định','Đạo lộ   ·   Lập trình và sáng tạo','Pháp bảo   ·   Vấn Đạo Kiếm']):
-        b+=text(382,185+i*40,t,26,ink,'start')
-    return svg(390,b)
-def skills():
-    b=title(3,'Tàng Kinh Các')
-    for i,(n,m) in enumerate(zip(['HTML','CSS','JavaScript','Git','GitHub','Vercel'],['5','3','JS','⑂','GH','▲'])):
-        x=100+i*140
-        b+=f'<path d="M{x-60} 85h120v105l-60 22 -60 -22Z" fill="#102526" stroke="{gold}"/>'+text(x,143,m,44,[gold,'#74B9FF',gold,'#ef8367',white,jade][i])+text(x,182,n,21)
-    return svg(238,b)
+    return rect(x,y,35,40,'#B83B45')+text(x+17,y+29,'M',24)
+def still(s):
+    return re.sub(r'<animate(?:Transform|Motion)?\b[^>]*/>', '',s)
+def save(name,s):
+    Path(f'assets/generated/{name}.svg').write_text(s)
+    Path(f'assets/fallback/{name}.svg').write_text(still(s))
+def dragon(y):
+    return f'<g opacity=".18">{anim(".18;.16;.15;.24;.75;.91;.58;.26;.14;.12;.13;.16;.18")}{motion("240 8;207 -5;180 4;120 -6;50 4;-20 -15;-100 2;-180 -10;-200 6;-90 -5;75 4;183 -5;240 8")}{pic("dragon",535,y,455,151)}</g>'
 def world(projects):
-    b=pic('map',0,0,900,450)+box(0,0,900,450,'#0D1117',.24)+box(215,21,470,54,'#0D1117',.88)+title(4,'Cửu Thiên Sơn Hà Đồ')
-    b+=flight('M106 148Q148 376 270 288T450 150Q628 280 744 148T676 305Q586 395 450 311')
-    for i,(x,y) in enumerate([(106,148),(270,288),(450,150),(744,148),(676,305),(450,311)]):
+    b=pic('map',0,0,1000,520)+rect(0,0,1000,520,navy,.19)+dragon(60)+mist(310)+mist(389)
+    b+=rect(229,14,542,56,navy,.83)+chapter(4,'Cửu Thiên Sơn Hà Đồ')
+    pts=[(103,207),(283,131),(411,324),(563,163),(731,307),(889,147)]
+    path='M103 207Q150 107 283 131Q314 260 411 324Q519 316 563 163Q676 173 731 307Q865 290 889 147'
+    for x,y in [(306,155),(495,170),(544,163),(815,164),(862,295),(344,370)]:
+        b+=f'<path d="M{x} {y}v67" stroke="#deefff" stroke-width="3" stroke-dasharray="8 13" opacity=".47">{anim("0;-42",3,"stroke-dashoffset")}</path>'
+    for i in range(5):
+        b+=f'<path d="M0 0Q6 -3 9 3Q11 -4 18 -1" stroke="#162c43" stroke-width="2" fill="none">{motion(f"-25 {97+i*6};1030 {120+i*6}",35,start=i*.86)}</path>'
+    b+=flight(path,30)
+    b+='<g opacity="0">'+anim('0;1;1;1;1;1;1;0',30)+f'<animateMotion path="{path}" dur="30s" repeatCount="indefinite"/><g transform="translate(-16 -3)"><circle cy="-31" r="4" fill="#eaf6ff"/><path d="M0 -28Q-5 -15 -23 -3L6 0L3 -19L10 -17Z" fill="#10253a" stroke="#d4ebff"/><path d="M0 -33Q-15 -32 -26 -22L0 -28Z" fill="white"/></g></g>'
+    for i,(x,y) in enumerate(pts):
         if i<len(projects):
-            b+=f'<circle cx="{x}" cy="{y}" r="26" fill="{jade}" opacity=".23">{pulse(5+i)}</circle>'
-        b+=wheel(x,y,34,jade if i<len(projects) else white)+box(x-17,y-16,34,32,'#0D1117',.9)+text(x,y+7,str(i+1),22)
-        if i<len(projects):b+=box(x-84,y+35,168,30,'#0D1117')+text(x,y+57,projects[i][0][:13],19,jade)
-    if not projects:b+=box(160,378,580,48,'#0D1117',.9)+text(450,411,'Tiên đồ sơ khởi — Bí cảnh chưa khai mở.',26)
-    return svg(450,b+mist())
-
-def mist():
-    return ''.join(f'<g opacity=".16"><path d="M-90 {y}q90 -21 190 0t185 0q-195 9 -375 0" fill="{jade}"/><animateTransform attributeName="transform" type="translate" values="{x} 0;{x+95} -8;{x} 0" dur="{28+i*4}s" repeatCount="indefinite"/></g>' for i,(x,y) in enumerate([(470,290),(660,265),(18,303)]))
+            b+=ring(x,y,45,blue,24)+f'<circle cx="{x}" cy="{y}" r="25" fill="{blue}" opacity=".4">{anim(".12;.7;.12",6,start=i)}</circle>'
+            b+=rect(x-98,y+43,196,34,navy,.92)+text(x,y+67,projects[i][0][:13],20)
+        else:
+            b+=f'<circle cx="{x}" cy="{y}" r="38" fill="#10253a" fill-opacity=".85" stroke="#CAD8E8" stroke-dasharray="6 3"/>'
+            b+=f'<path d="M{x-9} {y}v-7a9 9 0 0 1 18 0v7" stroke="{silver}" fill="none" stroke-width="3"/>'+rect(x-14,y-2,28,19,silver)+rect(x-2,y+4,4,8,navy)
+    if not projects:b+=rect(170,434,660,59,navy,.88)+text(500,473,'Tiên đồ sơ khởi — Bí cảnh chưa khai mở.',29)
+    return svg(520,b)
