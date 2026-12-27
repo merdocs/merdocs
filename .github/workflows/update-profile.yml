@@ -1,0 +1,31 @@
+name: Immortal Path
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '17 */6 * * *'
+  push:
+    paths: ['scripts/**','assets/artwork/**','tests/**','.github/workflows/update-profile.yml']
+permissions:
+  contents: write
+concurrency:
+  group: immortal-path
+  cancel-in-progress: false
+jobs:
+  render:
+    if: github.repository == 'merdocs/merdocs' && github.ref_name == github.event.repository.default_branch
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 -m compileall -q scripts tests
+      - run: python3 scripts/generate_profile.py
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+      - run: |
+          python3 -m unittest discover -s tests
+          git add README.md assets/generated assets/icons public.json
+          git diff --cached --quiet && exit 0
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m 'Cập nhật linh mạch công khai'
+          git push
