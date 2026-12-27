@@ -1,4 +1,6 @@
 from art import *
+from genesis import genesis
+from scroll import terminal, documents
 from calculate_cultivation import *
 from fetch_github import fetch
 from xml.etree import ElementTree as ET
@@ -8,7 +10,8 @@ def generate(d):
     n,_=history(d['days'],d['joined'],d['end'])
     i,p,left=rank(n)
     c=[blue,'#A7D8FF','#A78BFA',gold][i%4]
-    rows=[];images={}
+    rows=[];images=genesis(d)
+    images['terminal']=terminal(d)
     def add(name,alt,s=None,link=None):
         path='assets/generated/'+name+'.svg'
         if s:
@@ -16,17 +19,20 @@ def generate(d):
             images[name]=s
         im=f'<picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/fallback/{name}.svg"><img width="100%" src="{path}" alt="{escape(alt)}"></picture>'
         rows.append(f'<a href="{link}">{im}</a>' if link else im)
-    add('hero','MERDOC • Nghịch Thiên Chi Đạo')
-    add('profile','Mặc Trần · Nghịch Thiên Kiếm Tu · Vạn Kiếm Tông')
+    rows.append('<picture><source media="(prefers-reduced-motion: reduce) and (prefers-color-scheme: light)" srcset="assets/fallback/daylight.svg"><source media="(prefers-reduced-motion: reduce)" srcset="assets/fallback/hero.svg"><source media="(prefers-color-scheme: light)" srcset="assets/generated/daylight.svg"><img width="100%" src="assets/generated/hero.svg" alt="MERDOC · GENESIS · Nhất niệm sáng thế"></picture>')
+    rows.append('[English](README.en.md)　 ·　 [墨塵](STUDIO.md)　 ·　 [Niên giám](YEAR.md)　 ·　 [Ảnh tĩnh](assets/fallback)')
+    add('profile','Mặc Trần · Nghịch Thiên Kiếm Tu · Vạn Kiếm Tông',link='STUDIO.md')
+    rows.append('Có những đêm ngồi viết code đến sáng. Có những ngày chỉ sửa được một lỗi.  \nVẫn đang học, vẫn đang xây dựng những thứ mình thích. Đường còn dài, cứ đi tiếp.')
     rows.append(f"**{d['repos']}** động phủ công khai　·　**{d['stars']}** tinh tú　·　**{d['followers']}** đạo hữu　·　Nhập đạo **{d['joined']}**")
     msg=f'Còn {left} tu vi tới {levels[i+1]}' if left else 'Viên mãn'
     b=ring(210,165,138,c,48,18+i*3)+ring(210,165,110,silver,-32)+f'<g>{anim(".38;1;.38",5)}{ring(210,165,78,c,16)}</g>'+blade(210,165,1.12)
     for a in (0,90,180,270):
         b+=f'<g transform="rotate({a} 210 165)"><circle r="3" fill="{c}" cx="210" cy="29">{motion("0 0;0 118",4,start=a/90)}{anim("0;1;0",4,start=a/90)}</circle></g>'
-    b+=text(652,64,'02   /   NGHỊCH THIÊN TU LUYỆN',21,silver,spacing=2)+text(652,139,levels[i],58,c)+text(652,191,f'{n} tu vi   ·   {p:.1f}%',31)+rect(402,219,500,5,'#344758')+rect(402,219,5*p,5,c)+text(652,278,msg,28)
+    b+=text(652,64,'02   /   ĐẠO CƠ',21,silver,spacing=2)+text(652,139,levels[i],58,c)+text(652,191,f'{n} tu vi   ·   {p:.1f}%',31)+rect(402,219,500,5,'#344758')+rect(402,219,5*p,5,c)+text(652,278,msg,28)
     add('cultivation',f'{levels[i]} · {n} tu vi · {msg}',svg(330,b))
-    rows.append(f'**{levels[i]} · {n} tu vi**　{msg}. Mỗi đóng góp công khai từ {d["joined"]} đến {d["end"]} UTC tính một điểm tu vi. Cảnh giới chỉ để giải trí.')
-    add('skills','HTML · CSS · JavaScript · Git · GitHub · Vercel')
+    rows.append(f'Mỗi đóng góp công khai từ {d["joined"]} đến {d["end"]} UTC tính một điểm tu vi. Cảnh giới chỉ để giải trí.')
+    add('skyline','Thiên tượng · thần binh và linh thú')
+    add('skills','HTML · CSS · JavaScript · Python')
     projects=d['projects']
     add('map','Cửu Thiên Sơn Hà Đồ',world(projects))
     places=['Thanh Vân Phong','Vạn Kiếm Sơn','Thiên Cơ Các','Tử Lôi Cốc','Hàn Nguyệt Cung','Thượng Cổ Bí Cảnh']
@@ -39,7 +45,7 @@ def generate(d):
         add('card'+str(j),name,svg(205,b),'https://github.com/merdocs/'+name)
         rows.append('**'+name+'** '+re.sub(r'[^\w .,À-ỹ-]',' ',desc[:140]))
     colors=['#142c47','#2e6388','#82BEFA','#74E3FF','#fff3c8']
-    b=pic('sky',0,0,1000,238,.66)+chapter(6,'Linh Mạch Thiên Địa')
+    b=pic('sky',0,0,1000,238,.66)+chapter(6,'Vạn Cổ Trường Hà')
     offset=(date.fromisoformat(dates[0]).weekday()+1)%7
     weeks=[0]*53
     for j,(day,a) in enumerate(zip(dates,v)):
@@ -61,8 +67,9 @@ def generate(d):
     if not langs:b+=text(610,190,'Chưa có kho gốc xác định ngôn ngữ',26)
     add('analytics','Ngôn ngữ chính theo số kho công khai có ngôn ngữ, trừ fork',svg(308,b))
     rows.append('Tỷ lệ theo số kho công khai có ngôn ngữ chính, trừ fork.  \n**{}** commit · **{}** pull request · **{}** issue trong 365 ngày.'.format(*d['counts']))
+    add('stars','Tinh đồ MERDOC',link='YEAR.md')
     add('contact','GitHub @merdocs',link='https://github.com/merdocs')
-    add('footer','Đường tu vô tận, đạo tâm bất diệt.')
+    add('footer','Một đời viết mã, một niệm thành tiên.')
     return '\n\n'.join(rows)+'\n',images
 if __name__=='__main__':
     data=json.loads(Path('public.json').read_text()) if '--offline' in sys.argv else fetch()
@@ -71,5 +78,6 @@ if __name__=='__main__':
     for folder in ('generated','fallback'):
         for path in Path('assets',folder).glob('card*.svg'):
             if path.stem not in images:path.unlink()
+    documents(data)
     Path('README.md').write_text(md)
     Path('public.json').write_text(json.dumps(data,sort_keys=True,ensure_ascii=False))

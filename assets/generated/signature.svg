@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="500" height="154" viewBox="0 0 500 154">
+    <defs><linearGradient id="metal" x2="0" y2="1"><stop stop-color="#fff"/><stop offset=".38" stop-color="#b8d6f4"/><stop offset=".55" stop-color="white"/><stop offset="1" stop-color="#8099bd"/></linearGradient>
+    <radialGradient id="fog"><stop stop-color="#d4ebff" stop-opacity=".6"/><stop offset="1" stop-color="#acd3ff" stop-opacity="0"/></radialGradient>
+    <radialGradient id="deep"><stop stop-color="#173352"/><stop offset="1" stop-color="#07101f"/></radialGradient>
+    <linearGradient id="shade"><stop stop-color="#040d1b" stop-opacity=".94"/><stop offset=".38" stop-color="#061226" stop-opacity=".7"/><stop offset=".69" stop-color="#091225" stop-opacity="0"/></linearGradient></defs>
+    <rect x="0" y="0" width="500" height="154" fill="url(#deep)" opacity="1"/><g transform="translate(20 3)"><g transform="rotate(-3 212 74)">
+      <path d="M11 84 Q45 84 79 22 Q58 76 44 104 L114 32 Q84 117 117 88 Q154 59 132 63 C117 69 108 112 147 85 L169 59 L147 96 C184 38 185 75 192 71 C152 99 195 111 232 19 Q168 138 233 82 C257 44 210 97 236 97 C260 97 262 60 246 66 C240 81 268 83 291 65 M304 70 C302 46 246 99 284 97 Q310 95 383 55 M397 76 Q292 96 129 113 L37 132 Q136 102 387 86" stroke="url(#metal)" fill="none" stroke-linejoin="round"
+        stroke-linecap="round" stroke-width="4.2" pathLength="1" stroke-dasharray="1 1"><animate attributeName="stroke-dashoffset" values="0;0;0;1;1;0;0" keyTimes="0;0.15;0.25;0.3;0.7;0.87;1" dur="20s" repeatCount="indefinite"/></path>
+      <g transform="translate(409 43) rotate(7)"><animate attributeName="opacity" values="1;1;0;0;1;1" keyTimes="0;0.2;0.25;0.84;0.87;1" dur="20s" repeatCount="indefinite"/>
+        <rect width="39" height="65" rx="4" fill="#b83b45"/>
+        <rect x="3" y="3" width="33" height="59" rx="3" fill="none" stroke="#f5d7b1"/>
+        <text x="19" y="28" font-size="24" fill="#F0F5FA" font-family="Noto Serif CJK SC,serif" text-anchor="middle" letter-spacing="0">墨</text>
+        <text x="19" y="55" font-size="24" fill="#F0F5FA" font-family="Noto Serif CJK SC,serif" text-anchor="middle" letter-spacing="0">塵</text>
+      </g></g></g></svg>

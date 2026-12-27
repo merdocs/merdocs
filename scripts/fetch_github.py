@@ -1,3 +1,4 @@
+from genesis import scene_time
 import json,os,re,time,urllib.request as web
 from datetime import datetime,timezone,timedelta
 from collections import Counter
@@ -10,7 +11,7 @@ def api(path,q=None):
             with web.urlopen(web.Request(BASE+path,json.dumps(q).encode() if q else None,headers),timeout=25) as f:
                 return json.load(f)
         except web.HTTPError as e:
-            if e.code not in (429,502,503,504):raise
+            if e.code not in (429,500,502,503,504):raise
             time.sleep(min(60,int(e.headers.get('Retry-After',delay))))
     raise RuntimeError('API busy')
 def eligible(r):
@@ -60,5 +61,5 @@ def fetch():
         if a.get('errors') or a['data']['repository']['isPrivate']:raise ValueError(n)
         b=a['data']['repository']['defaultBranchRef']
         projects.append([n,r['language'] or '—',b['target']['history']['totalCount'] if b else 0,r['stargazers_count'],r['forks_count'],r['description'] or ''])
-    logs=list(activity(api('users/merdocs/events/public?per_page=100'),{'merdocs/merdocs'}|{r['full_name'] for r in new}))[:5]
-    return dict(end=now.date().isoformat(),days=days,joined=u['created_at'][:10],repos=len(rs),stars=sum(r['stargazers_count'] for r in rs),followers=u['followers'],langs=Counter(r['language'] for r in rs if r['language'] and not r['fork']),counts=counts,projects=projects,logs=logs)
+    logs=[]
+    return dict(uid=u['id'],scene_at=scene_time(now),end=now.date().isoformat(),days=days,joined=u['created_at'][:10],repos=len(rs),stars=sum(r['stargazers_count'] for r in rs),followers=u['followers'],langs=Counter(r['language'] for r in rs if r['language'] and not r['fork']),counts=counts,projects=projects,logs=logs)

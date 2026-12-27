@@ -1,32 +1,10 @@
-# MERDOC — Nghịch Thiên Chi Đạo
+# MERDOC · Genesis
 
-GitHub @merdocs · Mặc Trần · Vạn Kiếm Tông · Thiên Cơ Các · Vấn Đạo Kiếm
+Dùng Python 3.11 trở lên, chạy từ thư mục gốc. Cấu hình dự án ở `scripts/fetch_github.py`. Chỉ nhận tối đa sáu kho công khai gốc của merdocs tạo sau 2026-12-26T17:43:00Z, loại trừ kho hồ sơ. Không xuất danh sách kho cũ hay kho riêng tư. Tắt hiển thị dự án bằng cách thu hẹp điều kiện eligible.
 
-「一念成仙，一劍開天」  
-Nhất niệm thành tiên, nhất kiếm khai thiên.
-
-Tu tâm giữa nhân gian, luyện kiếm giữa vạn dòng code.
-
-Mỗi dòng mã là một bước tu hành. Mỗi lỗi sai là một lần lịch luyện. Mỗi dự án là một lần phá cảnh. Đại đạo vô tận, đạo tâm bất diệt.
-
-## Bảo trì
-
-Chạy ở thư mục gốc với Python 3.11 trở lên. Toàn bộ quy trình dựng dùng thư viện chuẩn.
-
-```
-python scripts/cinematic.py
-python scripts/generate_profile.py --offline
-python -m unittest discover -s tests
-```
-
-Lệnh đầu chỉ cần khi thay cảnh, nhận diện hay ảnh nguồn. Chạy và commit cả SVG lẫn fallback. Lệnh thứ hai đọc public.json. Bỏ --offline để gọi API trong GitHub Actions. Chỉnh màu, cảnh nền và đường bay trong scripts/art.py, các lớp tóc, áo và chuyển động trong scripts/cinematic.py. Sửa thống kê, lời dẫn, bản đồ và thẻ trong scripts/generate_profile.py. Chỉnh ngưỡng trong scripts/calculate_cultivation.py. Không sửa riêng README vì lần chạy kế tiếp sẽ tạo lại.
-
-Workflow Heaven Defying Path chạy vào phút 17 mỗi 6 giờ UTC, theo push vào đường dẫn đã chỉ định hoặc Run workflow. Kiểm tra nhánh mặc định và quyền ghi contents của GITHUB_TOKEN. Không thêm token vào kho. Nếu API lỗi, thiếu dữ liệu hoặc báo đóng góp bị hạn chế, workflow dừng trước bước commit. Kiểm tra log, đợi hết giới hạn rồi chạy lại. Khi lỗi hiển thị, revert commit triển khai.
-
-Lịch công khai từ ngày tạo tài khoản được chia thành các cửa sổ tối đa 365 ngày. Tổng kho và sao gồm cả fork công khai. Ngôn ngữ theo số kho gốc có ngôn ngữ chính. Biểu đồ theo 365 ngày UTC, đường theo tuần. Mỗi ô được tô theo 0, 1, 2, 3 hoặc 4+ đóng góp. Ánh sáng được vẽ thành đường viền riêng.
-
-Mặc định coi tối đa sáu kho gốc công khai của merdocs tạo sau 2026-12-26T17:43:00Z là dự án mới, bỏ kho hồ sơ. Chỉnh eligible trong scripts/fetch_github.py để giới hạn thêm. Mốc thời gian bảo vệ các kho cũ cả khi đổi tên. Không có thao tác xóa trong workflow.
-
-
-## V3LITE · Điều kiếm
-Chỉnh tư thế và thời gian ở scripts/gesture.py. Ảnh cast.webp gồm 4 cột × 3 hàng theo thứ tự đọc. Giữ hai đầu chu kỳ cùng tư thế, đồng bộ mốc tay và kiếm. Dựng lại bằng `python scripts/cinematic.py`.
+- Dựng lại từ dữ liệu đã lưu bằng `python scripts/generate_profile.py --offline`.
+- Kiểm tra bằng `python -m unittest discover -s tests`.
+- Dùng Run workflow trong Actions → Genesis để làm mới ngay. Tác vụ dùng GITHUB_TOKEN của kho. Lịch chính chạy mỗi 6 giờ, thêm các mốc chuyển cảnh UTC+7. Có thể bị trễ do hàng đợi và bộ nhớ đệm. Khi truy vấn hoặc kiểm thử lỗi, phiên bản đã xuất bản được giữ nguyên.
+- Lịch đóng góp công khai được chia theo từng khoảng tối đa 365 ngày. Điểm tích lũy tính từ ngày tạo tài khoản. Biểu đồ chỉ dùng 365 ngày. Một ô tương ứng một ngày. Sao và kho gồm fork, ngôn ngữ dựa trên số kho gốc có ngôn ngữ chính.
+- Bộ ZIP riêng có thêm nguồn dựng. Chạy `python scripts/build.py` trước lệnh offline khi sửa cảnh. Không đưa bản gốc hay ZIP riêng lên GitHub. Đầu ra GitHub có thể được sao chép. Dấu ấn thiên văn chỉ dùng để trang trí.
+- Bản xem trước và video cần Playwright, Chromium, FFmpeg. Đặt đường dẫn Chromium thay /tmp/chrome trong preview.py và film.py. Chạy `python preview.py` và `python film.py film.mp4`. Xem thêm [cơ chế thiên tượng](ENGINE.md).

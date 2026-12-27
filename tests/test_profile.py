@@ -27,7 +27,7 @@ class Profile(unittest.TestCase):
     def test_render(self):
         md,imgs=generate(d)
         self.assertEqual((md,imgs),generate(d))
-        for f in re.findall(r'\((assets/[^)]+)\)',md):self.assertTrue(Path(f).is_file())
+        for f in re.findall(r'\((assets/[^)]+)\)',md):self.assertTrue(Path(f).exists())
         self.assertNotIn('<script',md)
         self.assertEqual(md,Path('README.md').read_text())
     def test_failure(self):
