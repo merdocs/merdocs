@@ -70,7 +70,10 @@ def generate(d):
     add('stars','Tinh đồ MERDOC',link='YEAR.md')
     add('contact','GitHub @merdocs',link='https://github.com/merdocs')
     add('footer','Một đời viết mã, một niệm thành tiên.')
-    return '\n\n'.join(rows)+'\n',images
+    md='\n\n'.join(rows)+'\n'
+    # Separate V5 images from previously cached V3 files sharing their names.
+    md=re.sub(r'(assets/(?:generated|fallback)/[a-z0-9]+[.]svg)"',r'\1?v=genesis5"',md)
+    return md,images
 if __name__=='__main__':
     data=json.loads(Path('public.json').read_text()) if '--offline' in sys.argv else fetch()
     md,images=generate(data)
