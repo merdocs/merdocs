@@ -1,4 +1,4 @@
-name: Immortal Path
+name: Heaven Defying Path
 on:
   workflow_dispatch:
   schedule:
@@ -17,13 +17,22 @@ jobs:
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
+      - name: Install verified V3LITE artwork and generators
+        if: hashFiles('merdoc-lite.zip') != ''
+        run: |
+          echo "ec9f58301a268bbc176304f2f2635154c9a3206d326659b95462d3da9281ab6b  merdoc-lite.zip" | sha256sum -c -
+          unzip -oq merdoc-lite.zip
+          mkdir -p assets/fallback
+          python3 scripts/cinematic.py
+          git rm -- merdoc-lite.zip assets/generated/banner.svg assets/generated/banner.static.svg assets/generated/awards.svg assets/generated/map.static.svg assets/generated/contributions.static.svg
+          git add scripts/*.py tests/*.py assets/artwork MAINTENANCE.md requirements.txt
       - run: python3 -m compileall -q scripts tests
       - run: python3 scripts/generate_profile.py
         env:
           GITHUB_TOKEN: ${{ github.token }}
       - run: |
           python3 -m unittest discover -s tests
-          git add README.md assets/generated assets/icons public.json
+          git add README.md assets/generated assets/fallback assets/icons public.json
           git diff --cached --quiet && exit 0
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
