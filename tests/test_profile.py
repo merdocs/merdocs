@@ -60,10 +60,10 @@ class Profile(unittest.TestCase):
         paths=re.findall(r'(?:src|srcset)="([^"]+)"',md)
         self.assertGreaterEqual(len(paths),20)
         for p in paths:
-            root=ET.parse(p).getroot()
+            root=ET.parse(p.split("?")[0]).getroot()
             anims=[el for el in root.iter() if el.tag.split('}')[-1].startswith('animate')]
             self.assertEqual(bool(anims),'/generated/' in p)
-            self.assertNotIn('script>',Path(p).read_text())
+            self.assertNotIn('script>',Path(p.split("?")[0]).read_text())
     def test_heatmap(self):
         import xml.etree.ElementTree as ET
         def cells(folder):
