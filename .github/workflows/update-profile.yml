@@ -18,13 +18,6 @@ jobs:
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
-      - name: Import verified Ascension
-        if: hashFiles('ascension.zip') != ''
-        run: |
-          echo '02351ca747044bfe02051ef01f1f6ceded5c9d7b16adf1d579fd1999c693c86b  ascension.zip' | sha256sum -c -
-          unzip -oq ascension.zip
-          git rm -- ascension.zip
-          git add scripts/*.py tests/*.py
       - run: python3 -m compileall -q scripts tests
       - run: python3 scripts/generate_profile.py
         env:
