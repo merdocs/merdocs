@@ -48,4 +48,9 @@
                 <path d="M0 0l16 8v-84l-16 -8Z" fill="#4588bf"/>
                 <path d="M16 8l15 -2v-84l-15 2Z" fill="#26517b"/>
                 <path d="M0 -84l15 -2 16 8 -15 2Z" fill="#D4B978"/>
-                <g transform="translate(15 -81)"><circle r="16" fill="url(#fog)"/><path fill="#D4B978" d="M0 -8L1 -1L4 0L1 1L0 8L-1 1L-4 0L-1 -1Z"/></g></g><path d="M50 232l108 55" stroke="#74E3FF" stroke-width="2" opacity="0"><animate attributeName="opacity" values="0;.94;.94;.94;0;0" dur="20s" begin="-0s" repeatCount="indefinite"/><animateTransform attributeName="transform" type="translate" values="0 0;0 0;795 -106;795 -106" keyTimes="0;.02;.8;1" dur="20s" repeatCount="indefinite"/></path><text x="47" y="341" font-size="19" fill="#CAD8E8" font-family="Georgia, Noto Serif, serif" text-anchor="start" letter-spacing="0">2025-12-28</text><text x="950" y="260" font-size="19" fill="#CAD8E8" font-family="Georgia, Noto Serif, serif" text-anchor="end" letter-spacing="0">2026-12-27</text></svg>
+                <g transform="translate(15 -81)"><circle r="16" fill="url(#fog)"/><path fill="#D4B978" d="M0 -8L1 -1L4 0L1 1L0 8L-1 1L-4 0L-1 -1Z"/></g></g><path d="M50 232l108 55" stroke="#74E3FF" stroke-width="2" opacity="0"><animate attributeName="opacity" values="0;.94;.94;.94;0;0" dur="20s" begin="-0s" repeatCount="indefinite"/><animateTransform attributeName="transform" type="translate" values="0 0;0 0;795 -106;795 -106" keyTimes="0;.02;.8;1" dur="20s" repeatCount="indefinite"/></path><text x="47" y="341" font-size="19" fill="#CAD8E8" font-family="Georgia, Noto Serif, serif" text-anchor="start" letter-spacing="0">2025-12-28</text><text x="950" y="260" font-size="19" fill="#CAD8E8" font-family="Georgia, Noto Serif, serif" text-anchor="end" letter-spacing="0">2026-12-27</text><style id="ascension-paper">@media (prefers-color-scheme: light){
+    #deep stop:first-child{stop-color:#fffdf5}
+    #deep stop:last-child{stop-color:#c8dfef}
+    text{fill:#102947}
+    text[fill="#D4B978"]{fill:#884429}
+    }</style></svg>

@@ -1,3 +1,4 @@
+from ascension import pulse, panel, publish
 from art import *
 from genesis import genesis
 from scroll import terminal, documents
@@ -19,11 +20,12 @@ def generate(d):
             images[name]=s
         im=f'<picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/fallback/{name}.svg"><img width="100%" src="{path}" alt="{escape(alt)}"></picture>'
         rows.append(f'<a href="{link}">{im}</a>' if link else im)
-    rows.append('<picture><source media="(prefers-reduced-motion: reduce) and (prefers-color-scheme: light)" srcset="assets/fallback/daylight.svg"><source media="(prefers-reduced-motion: reduce)" srcset="assets/fallback/hero.svg"><source media="(prefers-color-scheme: light)" srcset="assets/generated/daylight.svg"><img width="100%" src="assets/generated/hero.svg" alt="MERDOC · GENESIS · Nhất niệm sáng thế"></picture>')
+    rows.append('<picture><source media="(prefers-reduced-motion: reduce) and (prefers-color-scheme: light)" srcset="assets/fallback/daylight.svg"><source media="(prefers-reduced-motion: reduce)" srcset="assets/fallback/hero.svg"><source media="(prefers-color-scheme: light)" srcset="assets/generated/daylight.svg"><img width="100%" src="assets/generated/hero.svg" alt="MERDOC · ASCENSION · Phá cảnh"></picture>')
     rows.append('[English](README.en.md)　 ·　 [墨塵](STUDIO.md)　 ·　 [Niên giám](YEAR.md)　 ·　 [Ảnh tĩnh](assets/fallback)')
     add('profile','Mặc Trần · Nghịch Thiên Kiếm Tu · Vạn Kiếm Tông',link='STUDIO.md')
     rows.append('Có những đêm ngồi viết code đến sáng. Có những ngày chỉ sửa được một lỗi.  \nVẫn đang học, vẫn đang xây dựng những thứ mình thích. Đường còn dài, cứ đi tiếp.')
     rows.append(f"**{d['repos']}** động phủ công khai　·　**{d['stars']}** tinh tú　·　**{d['followers']}** đạo hữu　·　Nhập đạo **{d['joined']}**")
+    add('pulse','Nhịp đóng góp trong 90 ngày',pulse(d))
     msg=f'Còn {left} tu vi tới {levels[i+1]}' if left else 'Viên mãn'
     b=ring(210,165,138,c,48,18+i*3)+ring(210,165,110,silver,-32)+f'<g>{anim(".38;1;.38",5)}{ring(210,165,78,c,16)}</g>'+blade(210,165,1.12)
     for a in (0,90,180,270):
@@ -69,10 +71,10 @@ def generate(d):
     rows.append('Tỷ lệ theo số kho công khai có ngôn ngữ chính, trừ fork.  \n**{}** commit · **{}** pull request · **{}** issue trong 365 ngày.'.format(*d['counts']))
     add('stars','Tinh đồ MERDOC',link='YEAR.md')
     add('contact','GitHub @merdocs',link='https://github.com/merdocs')
-    add('footer','Một đời viết mã, một niệm thành tiên.')
+    rows.append(panel('footer','Người sáng tạo','footerlight'))
     md='\n\n'.join(rows)+'\n'
     # Separate V5 images from previously cached V3 files sharing their names.
-    md=re.sub(r'(assets/(?:generated|fallback)/[a-z0-9]+[.]svg)"',r'\1?v=genesis5"',md)
+    md=re.sub(r'(assets/(?:generated|fallback)/[a-z0-9]+[.]svg)"',r'\1?v=ascension51"',md)
     return md,images
 if __name__=='__main__':
     data=json.loads(Path('public.json').read_text()) if '--offline' in sys.argv else fetch()
@@ -80,7 +82,10 @@ if __name__=='__main__':
     for name,s in images.items():save(name,s)
     for folder in ('generated','fallback'):
         for path in Path('assets',folder).glob('card*.svg'):
-            if path.stem not in images:path.unlink()
+            if path.stem not in images:
+                path.unlink()
+                path.with_name('en'+path.name).unlink(missing_ok=True)
     documents(data)
+    publish(data,md)
     Path('README.md').write_text(md)
     Path('public.json').write_text(json.dumps(data,sort_keys=True,ensure_ascii=False))

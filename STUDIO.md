@@ -1,44 +1,47 @@
-# Thiên Cơ Các
+# MERDOC   /   ASCENSION
 
-[Trở lại](README.md)　·　[English](README.en.md)　·　[Niên giám](YEAR.md)　·　[GitHub Actions](https://github.com/merdocs/merdocs/actions)
+[MERDOC](README.md) · [VI](STUDIO.md) · [EN](STUDIO.en.md) · [GitHub](https://github.com/merdocs/merdocs/actions)
 
-![Terminal minh họa](assets/generated/terminal.svg)
+## Song Sinh
 
-## Mộng cảnh vô hạn
+<picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/fallback/twins.svg"><img width="100%" src="assets/generated/twins.svg" alt="Song Sinh"></picture>
 
-Nhìn vào màn hình trên bàn. Căn phòng cũng đang ở bên trong nó.
+## Kiếm Vũ
 
-![Thiên Cơ Các](assets/generated/dream.svg)
+<picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/fallback/dance.svg"><img width="100%" src="assets/generated/dance.svg" alt="Kiếm Vũ"></picture>
 
-## Thiên địa đảo chuyển
+## Tuyết Sơn Cô Độc
 
-![Hai thế giới](assets/generated/lake.svg)
+<picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/fallback/tea.svg"><img width="100%" src="assets/generated/tea.svg" alt="Tuyết Sơn Cô Độc"></picture>
+
+## Tiên cảnh trong kiếm
+
+<picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/fallback/portal.svg"><img width="100%" src="assets/generated/portal.svg" alt="Tiên cảnh trong kiếm"></picture>
+
+## Thiên Cơ Các
+
+<picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/fallback/terminal.svg"><img width="100%" src="assets/generated/terminal.svg" alt="Thiên Cơ Các"></picture>
 
 ## Hồi ức 365 ngày
 
-Độ cao của từng ô phụ thuộc vào số đóng góp. Xem lịch gốc trong [hồ sơ](README.md).
+<picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/fallback/terrain.svg"><img width="100%" src="assets/generated/terrain.svg" alt="Hồi ức 365 ngày"></picture>
 
-![Địa hình](assets/generated/terrain.svg)
+## Mộng cảnh vô hạn
 
-## Sổ tay kỹ thuật
+<picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/fallback/dream.svg"><img width="100%" src="assets/generated/dream.svg" alt="Mộng cảnh vô hạn"></picture>
 
-- [Cách dựng địa hình và lịch thiên tượng](ENGINE.md)
-- [Mã dựng dữ liệu](scripts/genesis.py) · [Kiểm thử](tests) · [Lịch sử thay đổi](https://github.com/merdocs/merdocs/commits)
-- [Gửi lời nhắn](https://github.com/merdocs/merdocs/issues/new) · Chỉ đăng thông tin bạn muốn công khai. README không tự động trích bình luận.
+## Thiên địa đảo chuyển
 
-## Hộp thời gian
+<picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/fallback/lake.svg"><img width="100%" src="assets/generated/lake.svg" alt="Thiên địa đảo chuyển"></picture>
 
-- [V3LITE · Kiếm tâm thức tỉnh](https://github.com/merdocs/merdocs/tree/feb92652c8e7cb059dccecb026b2ceab50407d86) · 27/12/2026
-- [V5 · Nhất niệm sáng thế](README.md) · 27/12/2026
+## Danh thiếp
 
-<details><summary>墨塵</summary>
+<picture><source media="(prefers-reduced-motion: reduce) and (prefers-color-scheme: light)" srcset="assets/fallback/idlight.svg"><source media="(prefers-reduced-motion: reduce)" srcset="assets/fallback/idcard.svg"><source media="(prefers-color-scheme: light)" srcset="assets/generated/idlight.svg"><img width="100%" src="assets/generated/idcard.svg" alt="Danh thiếp"></picture>
+
+## Mặc Trần
+
+<picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/fallback/signature.svg"><img width="100%" src="assets/generated/signature.svg" alt="Mặc Trần"></picture>
+
+[V3LITE](https://github.com/merdocs/merdocs/tree/feb92652c8e7cb059dccecb026b2ceab50407d86) · [V5 Genesis](https://github.com/merdocs/merdocs/tree/ca22344) · [Issues](https://github.com/merdocs/merdocs/issues/new)
 
 「我命由我，不由天。」
-
-Mệnh ta do ta, chẳng do trời.
-
-![Chữ ký](assets/generated/signature.svg)
-
-</details>
-
-[Tranh tĩnh](assets/fallback) · [Bình minh](assets/generated/daylight.svg) · [Huyết nguyệt](assets/generated/hero.svg)

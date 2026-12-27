@@ -62,4 +62,8 @@ def fetch():
         b=a['data']['repository']['defaultBranchRef']
         projects.append([n,r['language'] or '—',b['target']['history']['totalCount'] if b else 0,r['stargazers_count'],r['forks_count'],r['description'] or ''])
     logs=[]
-    return dict(uid=u['id'],scene_at=scene_time(now),end=now.date().isoformat(),days=days,joined=u['created_at'][:10],repos=len(rs),stars=sum(r['stargazers_count'] for r in rs),followers=u['followers'],langs=Counter(r['language'] for r in rs if r['language'] and not r['fork']),counts=counts,projects=projects,logs=logs)
+    release=None
+    for repo in projects:
+        tag=api(f"repos/merdocs/{repo[0]}/releases?per_page=1")
+        if tag and not tag[0]["draft"] and (tag[0].get("published_at") or "")[:10]==now.date().isoformat():release=now.date().isoformat()
+    return dict(release=release,uid=u['id'],scene_at=scene_time(now),end=now.date().isoformat(),days=days,joined=u['created_at'][:10],repos=len(rs),stars=sum(r['stargazers_count'] for r in rs),followers=u['followers'],langs=Counter(r['language'] for r in rs if r['language'] and not r['fork']),counts=counts,projects=projects,logs=logs)

@@ -1,4 +1,4 @@
-"""Regression checks for both GENESIS titles and the isolated cast."""
+"""Regression checks for both ASCENSION titles and the isolated cast."""
 from pathlib import Path
 from unittest import TestCase
 from xml.etree import ElementTree as ET
@@ -10,11 +10,13 @@ class Motion(TestCase):
             root=ET.parse(f'assets/generated/{name}.svg')
             actor=root.find('.//*[@id="actor"]')
             self.assertIsNotNone(actor)
-            sheet=actor.find('.//{*}animateTransform[@calcMode="discrete"]')
-            frames=sheet.get('values').split(';')
-            self.assertEqual(len(set(frames)),12)
-            self.assertEqual(frames[0],frames[-1])
-            self.assertEqual(sheet.get('dur'),'20s')
+            self.assertIsNone(actor.find('.//{*}animateTransform[@calcMode="discrete"]'))
+            for joint in ("spine","neck","shoulder","elbow","wrist","jade","hem","ponytail"):
+                track=actor.find(f'.//*[@id="{joint}"]/{{*}}animateTransform')
+                self.assertEqual(track.get("dur"),"24s")
+                frames=track.get("values").split(";")
+                self.assertEqual(frames[0],frames[-1])
+                self.assertGreater(len(set(frames)),10)
             self.assertGreaterEqual(len(actor.findall('.//{*}animate[@attributeName="d"]')),8)
             for n in root.iter():
                 if 'keyTimes' not in n.attrib: continue
