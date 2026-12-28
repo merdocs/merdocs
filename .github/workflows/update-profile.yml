@@ -18,15 +18,6 @@ jobs:
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
-      - name: Verify and import approved V6 art
-        if: hashFiles('moon6.zip') != ''
-        run: |
-          echo '716e11831abc2c04a322f77a89d85cec4d21454052e04b63433a771a28f6f61c  moon6.zip' | sha256sum -c -
-          echo '0e59849231d67da5139fef17e3804d780fb8a310760575e3f6dbf95e0e58fc1e  studio6.zip' | sha256sum -c -
-          unzip -oq moon6.zip
-          unzip -oq studio6.zip
-          git rm -- moon6.zip studio6.zip
-          git add *.md scripts/*.py tests/*.py assets
       - run: python3 -m compileall -q scripts tests
       - run: python3 scripts/generate_profile.py
         env:
