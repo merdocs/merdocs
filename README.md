@@ -13,7 +13,7 @@ Vẫn đang học, vẫn đang xây dựng những thứ mình thích. Đường
 
 <picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/fallback/cultivation.svg?v=ascension51"><img width="100%" src="assets/generated/cultivation.svg?v=ascension51" alt="Trúc Cơ · 197 tu vi · Còn 103 tu vi tới Kết Đan"></picture>
 
-Mỗi đóng góp công khai từ 2025-07-14 đến 2026-12-27 UTC tính một điểm tu vi. Cảnh giới chỉ để giải trí.
+Mỗi đóng góp công khai từ 2025-07-14 đến 2026-12-28 UTC tính một điểm tu vi. Cảnh giới chỉ để giải trí.
 
 <picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/fallback/skyline.svg?v=ascension51"><img width="100%" src="assets/generated/skyline.svg?v=ascension51" alt="Thiên tượng · thần binh và linh thú"></picture>
 

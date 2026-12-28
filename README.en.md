@@ -12,7 +12,7 @@ Some nights I code until sunrise. Some days I fix one bug. I’m still learning 
 
 <picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/fallback/encultivation.svg"><img width="100%" src="assets/generated/encultivation.svg" alt="Cultivation progress"></picture>
 
-Each public contribution from 2025-07-14 to 2026-12-27 UTC counts once. The ranks are fictional.
+Each public contribution from 2025-07-14 to 2026-12-28 UTC counts once. The ranks are fictional.
 
 <picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/fallback/enskyline.svg"><img width="100%" src="assets/generated/enskyline.svg" alt="Sky, weapon and companion"></picture>
 
