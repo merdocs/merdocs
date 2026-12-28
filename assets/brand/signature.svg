@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="94" viewBox="0 0 256 94">
+    <defs><linearGradient id="metal" x2="0" y2="1"><stop stop-color="#fff"/><stop offset=".38" stop-color="#b8d6f4"/><stop offset=".55" stop-color="white"/><stop offset="1" stop-color="#8099bd"/></linearGradient>
+    <radialGradient id="fog"><stop stop-color="#d4ebff" stop-opacity=".6"/><stop offset="1" stop-color="#acd3ff" stop-opacity="0"/></radialGradient>
+    <radialGradient id="deep"><stop stop-color="#173352"/><stop offset="1" stop-color="#07101f"/></radialGradient>
+    <linearGradient id="shade"><stop stop-color="#040d1b" stop-opacity=".94"/><stop offset=".38" stop-color="#061226" stop-opacity=".7"/><stop offset=".69" stop-color="#091225" stop-opacity="0"/></linearGradient></defs>
+    <rect x="0" y="0" width="256" height="94" fill="url(#deep)" opacity="1"/><g transform="translate(23 20)"><path fill="none" stroke="#e2efff" stroke-width="2.2" stroke-linecap="round" pathLength="1" d="M0 46Q53 -33 31 30T53 20Q78 -17 60 29T82 29Q85 18 74 28T94 25Q91 43 96 31T106 29Q134 24 112 41Q101 47 146 1Q113 50 141 36C159 11 159 49 143 39Q161 25 169 30C159 39 162 46 189 31M27 56Q115 39 208 50" stroke-dasharray="1"><animate attributeName="stroke-dashoffset" values="1;.5;0;0;0;0;0;0;0;0;1" dur="10s" begin="-0s" repeatCount="indefinite"/></path></g></svg>

@@ -17,4 +17,4 @@ class Publication(unittest.TestCase):
     def test_light(self):
         s=Path('README.md').read_text()
         self.assertIn('prefers-color-scheme: light',s)
-        self.assertIn('assets/fallback/daylight.svg',s)
+        self.assertIn('assets/fallback/day6.svg',s)

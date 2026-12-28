@@ -26,6 +26,39 @@ def activity(events,allowed):
         if t=='IssuesEvent' and p.get('action')!='closed':continue
         if t=='PullRequestEvent' and not (p.get('action')=='closed' and p.get('pull_request',{}).get('merged')):continue
         yield [e['created_at'][:16].replace('T',' '),actions[t],n]
+def flagship(repo, read=None):
+    """Publish aggregate metadata only. Bot commits must not trigger updates."""
+    read = read or api
+    if (repo['full_name'] != 'merdocs/merdocs' or repo['visibility'] != 'public'
+            or repo['private'] is not False or repo['fork']):
+        raise ValueError('Unexpected profile repository')
+    def pages(resource, parameters=''):
+        for page in range(1, 101):
+            rows=read(f'repos/merdocs/merdocs/{resource}?{parameters}per_page=100&page={page}')
+            if not isinstance(rows,list):
+                raise ValueError('Incomplete metadata')
+            yield from rows
+            if len(rows)<100:
+                return
+        raise ValueError('Pagination limit')
+    commits={}
+    for row in pages('commits','author=merdocs&'):
+        if (row.get('author') or {}).get('login')=='merdocs':
+            commits[row['sha']]=row
+    dates=[c['commit']['committer']['date'][:10] for c in commits.values()]
+    for day in dates:
+        datetime.fromisoformat(day)
+    releases=[r for r in pages('releases') if not r['draft'] and r.get('published_at')]
+    out=dict(lang=repo['language'] or '—',stars=repo['stargazers_count'],
+             forks=repo['forks_count'],commits=len(commits),updated=max(dates,default='—'),
+             branches=len({r['name'] for r in pages('branches')}),
+             tags=len({r['name'] for r in pages('tags')}),
+             releases=len({r['id'] for r in releases}),
+             merges=sum(len(r['parents'])>1 for r in commits.values()))
+    if any(type(v)!=int or v<0 for k,v in out.items() if k not in ('lang','updated')):
+        raise ValueError('Invalid public counters')
+    return out
+
 def fetch():
     now=datetime.now(timezone.utc)
     u=api('users/merdocs')
@@ -66,4 +99,5 @@ def fetch():
     for repo in projects:
         tag=api(f"repos/merdocs/{repo[0]}/releases?per_page=1")
         if tag and not tag[0]["draft"] and (tag[0].get("published_at") or "")[:10]==now.date().isoformat():release=now.date().isoformat()
-    return dict(release=release,uid=u['id'],scene_at=scene_time(now),end=now.date().isoformat(),days=days,joined=u['created_at'][:10],repos=len(rs),stars=sum(r['stargazers_count'] for r in rs),followers=u['followers'],langs=Counter(r['language'] for r in rs if r['language'] and not r['fork']),counts=counts,projects=projects,logs=logs)
+    featured=flagship(next(r for r in rs if r['full_name']=='merdocs/merdocs'))
+    return dict(flagship=featured,release=release,uid=u['id'],scene_at=scene_time(now),end=now.date().isoformat(),days=days,joined=u['created_at'][:10],repos=len(rs),stars=sum(r['stargazers_count'] for r in rs),followers=u['followers'],langs=Counter(r['language'] for r in rs if r['language'] and not r['fork']),counts=counts,projects=projects,logs=logs)

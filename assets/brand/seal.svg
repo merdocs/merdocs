@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="54" height="74" viewBox="0 0 54 74">
+    <defs><linearGradient id="metal" x2="0" y2="1"><stop stop-color="#fff"/><stop offset=".38" stop-color="#b8d6f4"/><stop offset=".55" stop-color="white"/><stop offset="1" stop-color="#8099bd"/></linearGradient>
+    <radialGradient id="fog"><stop stop-color="#d4ebff" stop-opacity=".6"/><stop offset="1" stop-color="#acd3ff" stop-opacity="0"/></radialGradient>
+    <radialGradient id="deep"><stop stop-color="#173352"/><stop offset="1" stop-color="#07101f"/></radialGradient>
+    <linearGradient id="shade"><stop stop-color="#040d1b" stop-opacity=".94"/><stop offset=".38" stop-color="#061226" stop-opacity=".7"/><stop offset=".69" stop-color="#091225" stop-opacity="0"/></linearGradient></defs>
+    <rect x="0" y="0" width="54" height="74" fill="url(#deep)" opacity="1"/><g transform="translate(10 10) rotate(3 17 27)"><rect width="34" height="54" fill="#a52737" rx="3"/><rect x="2" y="2" width="30" height="50" rx="2" fill="none" stroke="#efbb9b"/><text x="17" y="24" font-size="21" fill="#F0F5FA" font-family="Noto Serif CJK TC, Songti TC, SimSun, serif" text-anchor="middle" letter-spacing="0">墨</text><text x="17" y="46" font-size="21" fill="#F0F5FA" font-family="Noto Serif CJK TC, Songti TC, SimSun, serif" text-anchor="middle" letter-spacing="0">塵</text></g></svg>

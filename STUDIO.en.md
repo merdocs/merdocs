@@ -1,47 +1,85 @@
-# MERDOC   /   ASCENSION
+# MERDOC   /   寒月神境
 
-[MERDOC](README.en.md) · [VI](STUDIO.md) · [EN](STUDIO.en.md) · [GitHub](https://github.com/merdocs/merdocs/actions)
+[MERDOC](README.en.md)　·　[Tiếng Việt](STUDIO.md)　·　[GitHub Actions](https://github.com/merdocs/merdocs/actions)
 
-## Twin Worlds
+## 01　Cinematics
 
-<picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/fallback/twins.svg"><img width="100%" src="assets/generated/twins.svg" alt="Twin Worlds"></picture>
+<picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/studio/still/silver.svg"><img width="100%" src="assets/studio/silver.svg" alt="Liquid silver"></picture>
 
-## Sword Dance
+[Sword Dance · Twin Worlds · Inside the blade](assets/studio/films.en.md)
 
-<picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/fallback/dance.svg"><img width="100%" src="assets/generated/dance.svg" alt="Sword Dance"></picture>
+## 02　Character gallery
 
-## Snowbound
+![Mặc Trần](assets/studio/turn.jpg)
 
-<picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/fallback/entea.svg"><img width="100%" src="assets/generated/entea.svg" alt="Snowbound"></picture>
+[Twelve moments with Mặc Trần](assets/studio/hours.en.md)
 
-## Inside the blade
+## 03　Art gallery
 
-<picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/fallback/portal.svg"><img width="100%" src="assets/generated/portal.svg" alt="Inside the blade"></picture>
+<picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/studio/still/broken.svg"><img width="100%" src="assets/studio/broken.svg" alt="Broken moon"></picture>
 
-## The archive
+When the moon fractures, the seams reveal the formation beneath. Eleven pieces settle back into place.
 
-<picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/fallback/enterminal.svg"><img width="100%" src="assets/generated/enterminal.svg" alt="The archive"></picture>
+## 04　Wallpapers
 
-## 365 days of creation
+[寒月](assets/generated/hero6.svg)　·　[天光](assets/generated/day6.svg)　·　[墨塵](assets/avatar/moon.jpg)
+
+## 05　Divine weapons
+
+[Eight forgings](ARMORY.en.md)　·　[Sealed sword](assets/studio/vault.en.md)
+
+## 06　Spiritual companions
+
+[Nine companions](ARMORY.en.md)
+
+<picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/studio/still/art13.svg"><img width="100%" src="assets/studio/art13.svg" alt="Nine guardian dragons"></picture>
+
+## 07　Engineering
+
+[MERDOC Celestial Engine](ENGINE.en.md)
+
+<picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/fallback/enterminal.svg"><img width="100%" src="assets/generated/enterminal.svg" alt="Terminal"></picture>
+
+## 08　Time capsule
+
+[V3LITE · GENESIS · ASCENSION · 寒月神境](CHANGELOG.en.md)
 
 <picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/fallback/enterrain.svg"><img width="100%" src="assets/generated/enterrain.svg" alt="365 days of creation"></picture>
 
-## Infinite dream
+## 09　Secret room
 
-<picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/fallback/endream.svg"><img width="100%" src="assets/generated/endream.svg" alt="Infinite dream"></picture>
+<a href="assets/studio/vault.en.md"><img src="assets/icons/seal.svg" width="62" alt="墨塵"></a>
 
-## Reflections
+## 10　Developer identity
 
-<picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/fallback/enlake.svg"><img width="100%" src="assets/generated/enlake.svg" alt="Reflections"></picture>
+[Original](assets/brand/id1.jpg)　·　[Midnight](assets/brand/id2.jpg)　·　[Blood Moon](assets/brand/id3.jpg)　·　[Immortal](assets/brand/id4.jpg)　·　[Genesis](assets/brand/id5.jpg)　·　[Founder](assets/brand/id6.jpg)
 
-## Calling card
+## 11　Behind the immortal
 
-<picture><source media="(prefers-reduced-motion: reduce) and (prefers-color-scheme: light)" srcset="assets/fallback/enidlight.svg"><source media="(prefers-reduced-motion: reduce)" srcset="assets/fallback/enidcard.svg"><source media="(prefers-color-scheme: light)" srcset="assets/generated/enidlight.svg"><img width="100%" src="assets/generated/enidcard.svg" alt="Calling card"></picture>
+Ascension framed the swordsman from a distance. Cold Moon brings the camera to eye level. Three lighting studies below show why the silver rim survived.
 
-## Mặc Trần
+## 12　Design system
 
-<picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/fallback/signature.svg"><img width="100%" src="assets/generated/signature.svg" alt="Mặc Trần"></picture>
+Midnight ink holds the mountain shadows. Silver traces blade and horizon. Cinnabar marks a turn in the path.
 
-[V3LITE](https://github.com/merdocs/merdocs/tree/feb92652c8e7cb059dccecb026b2ceab50407d86) · [V5 Genesis](https://github.com/merdocs/merdocs/tree/ca22344) · [Issues](https://github.com/merdocs/merdocs/issues/new)
+[M](assets/icons/M.svg)　·　[MERDOC](assets/icons/logo.svg)　·　[墨塵](assets/icons/seal.svg)
 
-「我命由我，不由天。」
+## 13　Twenty techniques
+
+[Open the scroll of techniques](assets/studio/arts.en.md)
+
+<picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/studio/still/art03.svg"><img width="100%" src="assets/studio/art03.svg" alt="Return of the blades"></picture>
+
+## 14　Seasons
+
+The sky follows Vietnam time. Spring, summer, autumn and winter share five daily intervals.
+
+<picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/fallback/enskyline.svg"><img width="100%" src="assets/generated/enskyline.svg" alt="Seasons"></picture>
+
+## 15　Concept archive
+
+![Mặc Trần](assets/studio/studies.jpg)
+
+From left to right, the scholar, the swordsman and the blood moon.
+
+[MERDOC](README.en.md)

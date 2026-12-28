@@ -35,39 +35,3 @@ def panel(n,label,day=None):
         layers=f'<source media="(prefers-reduced-motion: reduce) and (prefers-color-scheme: light)" srcset="assets/fallback/{day}.svg">'+layers+f'<source media="(prefers-color-scheme: light)" srcset="assets/generated/{day}.svg">'
     return f'<picture>{layers}<img width="100%" src="assets/generated/{n}.svg" alt="{escape(label)}"></picture>'
 
-def publish(d,md):
-    for path in Path('assets/generated').glob('*.svg'):
-        name=path.stem
-        if name.startswith('en'):continue
-        s=theme(name,path.read_text())
-        save(name,s)
-        translated=english(s)
-        if translated!=s:save('en'+name,translated)
-    def enlink(m):
-        a=Path(m[1]+'en'+m[2]+'.svg')
-        return str(a) if a.exists() else m[0]
-    def international(s):
-        return re.sub(r'(assets/(?:generated|fallback)/)([a-z0-9]+)\.svg',enlink,s)
-    dates,v,total,cur,longest,active,month=calendar(d['days'],d['end'])
-    n=history(d['days'],d['joined'],d['end'])[0]
-    i,p,left=rank(n)
-    def art(n,title,day=None):return international(panel(n,title,day))
-    en=[art('hero','MERDOC · Ascension','daylight'),'[Tiếng Việt](README.md) · [Studio](STUDIO.en.md) · [Still images](assets/fallback)',
-        art('profile','Mặc Trần · Sword cultivator'),
-        'Some nights I code until sunrise. Some days I fix one bug. I’m still learning and building things I like. There’s a long way to go.',
-        f"**{d['repos']}** public repositories · **{d['stars']}** stars received · **{d['followers']}** followers · Joined **{d['joined']}**",
-        art('pulse','Account age and 90 days of contributions'),art('cultivation','Cultivation progress'),
-        f"Each public contribution from {d['joined']} to {d['end']} UTC counts once. The ranks are fictional.",
-        art('skyline','Sky, weapon and companion'),art('skills','Tools and languages'),art('map','World map')]
-    if not d['projects']:en.append(art('forge','The forge is still working.'))
-    for j,r in enumerate(d['projects']):
-        en.append('<a href="https://github.com/merdocs/'+r[0]+'">'+art('card'+str(j),r[0])+'</a>')
-    en.extend([art('contributions','Contribution calendar'),f'**Past 365 days** · Current streak **{cur} days** · Longest **{longest} days** · Peak month **{month}**',art('analytics','Primary languages'),'Share of non-fork public repositories with a primary language. {} commits, {} pull requests and {} issues in 365 days.'.format(*d['counts']),art('stars','Star chart'),'<a href="https://github.com/merdocs">'+art('contact','GitHub @merdocs')+'</a>',art('footer','The Creator','footerlight')])
-    Path('README.en.md').write_text('\n\n'.join(en)+'\n')
-    for lang in (0,1):
-        a=['# MERDOC   /   ASCENSION','[MERDOC](README'+('.en' if lang else '')+'.md) · [VI](STUDIO.md) · [EN](STUDIO.en.md) · [GitHub](https://github.com/merdocs/merdocs/actions)']
-        for k,vi,eng in [('twins','Song Sinh','Twin Worlds'),('dance','Kiếm Vũ','Sword Dance'),('tea','Tuyết Sơn Cô Độc','Snowbound'),('portal','Tiên cảnh trong kiếm','Inside the blade'),('terminal','Thiên Cơ Các','The archive'),('terrain','Hồi ức 365 ngày','365 days of creation'),('dream','Mộng cảnh vô hạn','Infinite dream'),('lake','Thiên địa đảo chuyển','Reflections'),('idcard','Danh thiếp','Calling card'),('signature','Mặc Trần','Mặc Trần')]:
-            title=eng if lang else vi
-            a+=['## '+title,(art if lang else panel)(k,title,'idlight' if k=='idcard' else None)]
-        a+=["[V3LITE](https://github.com/merdocs/merdocs/tree/feb92652c8e7cb059dccecb026b2ceab50407d86) · [V5 Genesis](https://github.com/merdocs/merdocs/tree/ca22344) · [Issues](https://github.com/merdocs/merdocs/issues/new)","「我命由我，不由天。」"]
-        Path('STUDIO.en.md' if lang else 'STUDIO.md').write_text('\n\n'.join(a)+'\n')
