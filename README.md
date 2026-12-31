@@ -20,7 +20,7 @@ Nhập đạo **2025-07-14**　·　**76** kho công khai　·　**1** sao　·�
 
 <picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/fallback/cultivation.svg"><img width="100%" src="assets/generated/cultivation.svg" alt="Nghịch Thiên Tu Luyện"></picture>
 
-Mỗi đóng góp công khai từ 2025-07-14 đến 2026-12-30 UTC tính một điểm tu vi. Cảnh giới chỉ để giải trí.
+Mỗi đóng góp công khai từ 2025-07-14 đến 2026-12-31 UTC tính một điểm tu vi. Cảnh giới chỉ để giải trí.
 
 <picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/fallback/skyline.svg"><img width="100%" src="assets/generated/skyline.svg" alt="UTC+7"></picture>
 

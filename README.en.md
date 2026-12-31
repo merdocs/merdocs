@@ -20,7 +20,7 @@ Joined **2025-07-14**　·　**76** public repos　·　**1** stars　·　**0**
 
 <picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/fallback/encultivation.svg"><img width="100%" src="assets/generated/encultivation.svg" alt="Cultivation"></picture>
 
-Each public contribution from 2025-07-14 to 2026-12-30 UTC counts once. The realms are fictional.
+Each public contribution from 2025-07-14 to 2026-12-31 UTC counts once. The realms are fictional.
 
 <picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/fallback/enskyline.svg"><img width="100%" src="assets/generated/enskyline.svg" alt="UTC+7"></picture>
 
