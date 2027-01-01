@@ -10,7 +10,7 @@ Some nights I write code until sunrise. Some days I fix a single bug.
 I’m still learning and building things I like.  
 There’s a long way to go. I’ll keep walking.
 
-Joined **2025-07-14**　·　**76** public repos　·　**1** stars　·　**0** followers
+Joined **2025-07-14**　·　**76** public repos　·　**2** stars　·　**0** followers
 
 <picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/fallback/enpulse.svg"><img width="100%" src="assets/generated/enpulse.svg" alt="Pulse"></picture>
 

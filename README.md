@@ -10,7 +10,7 @@ Có những đêm ngồi viết code đến sáng. Có những ngày chỉ sửa
 Vẫn đang học, vẫn đang xây dựng những thứ mình thích.  
 Đường còn dài, cứ đi tiếp.
 
-Nhập đạo **2025-07-14**　·　**76** kho công khai　·　**1** sao　·　**0** người theo dõi
+Nhập đạo **2025-07-14**　·　**76** kho công khai　·　**2** sao　·　**0** người theo dõi
 
 <picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/fallback/pulse.svg"><img width="100%" src="assets/generated/pulse.svg" alt="Pulse"></picture>
 
